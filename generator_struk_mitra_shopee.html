@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Struk Mitra Shopee - Desain Profesional</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Tesseract.js (OCR Engine) -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <!-- html2canvas (DOM to Image Export) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Print Media Styles for Thermal / A4 Printers */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            #struk-wrapper, #struk-wrapper * {
+                visibility: visible;
+            }
+            #struk-wrapper {
+                position: fixed;
+                left: 50%;
+                top: 0;
+                transform: translateX(-50%);
+                width: 100%;
+                max-width: 380px;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+            }
+            #struk-card {
+                box-shadow: none !important;
+                border: 1px solid #e5e7eb !important;
+                border-radius: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Navbar Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#EE4D2D] flex items-center justify-center text-white shadow-sm">
+                    <!-- Inline SVG Shopee Bag Store Icon -->
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l1.5-5h15L21 9" />
+                        <path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z" />
+                        <path d="M9.5 14.5c0 1.1 1.1 2 2.5 2s2.5-.9 2.5-2c0-1.3-1.2-1.7-2.5-2-1.3-.3-2.5-.7-2.5-2 0-1.1 1.1-2 2.5-2s2.5.9 2.5 2" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg text-slate-900 leading-tight">Generator Struk Mitra Shopee</h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">Ubah screenshot transaksi jadi nota digital & thermal siap kirim WA</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="resetToSample()" class="text-xs sm:text-sm font-medium px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    <span>Reset Contoh</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div id="toast-content" class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium">
+            <span id="toast-icon">✅</span>
+            <span id="toast-message">Pesan notifikasi</span>
+        </div>
+    </div>
+
+    <!-- Main Two-Column Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- LEFT COLUMN: Editor & OCR Upload (7 cols on lg) -->
+            <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden no-print">
+                <!-- Tabs Navigation -->
+                <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50/70">
+                    <button id="tab-btn-ocr" onclick="switchTab('ocr')" class="py-3.5 px-4 text-sm font-semibold border-b-2 border-[#EE4D2D] text-[#EE4D2D] bg-white flex items-center justify-center gap-2 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        <span>1. Upload Screenshot (OCR)</span>
+                    </button>
+                    <button id="tab-btn-manual" onclick="switchTab('manual')" class="py-3.5 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 flex items-center justify-center gap-2 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        <span>2. Edit Data & Pengaturan Toko</span>
+                    </button>
+                </div>
+
+                <!-- TAB 1: OCR Upload -->
+                <div id="tab-panel-ocr" class="p-5 sm:p-6 space-y-5">
+                    <div class="bg-orange-50 border border-orange-200 rounded-xl p-4 text-xs sm:text-sm text-orange-900 flex items-start gap-3">
+                        <svg class="w-5 h-5 text-[#EE4D2D] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <div>
+                            <p class="font-semibold">Cara Cepat Otomatis:</p>
+                            <p class="mt-0.5 text-orange-800">Unggah <i>screenshot</i> struk asli dari aplikasi Mitra Shopee (atau langsung tekan <b>Ctrl+V</b> di halaman ini). Sistem akan membaca nomor pesanan, nomor HP, SN, dan nominal secara otomatis.</p>
+                        </div>
+                    </div>
+
+                    <!-- Dropzone -->
+                    <label id="dropzone" for="ocr-file-input" class="border-2 border-dashed border-slate-300 hover:border-[#EE4D2D] hover:bg-orange-50/30 rounded-2xl p-8 flex flex-col items-center justify-center text-center cursor-pointer transition group">
+                        <div class="w-14 h-14 rounded-full bg-orange-100 text-[#EE4D2D] flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                        </div>
+                        <p class="font-semibold text-slate-800 text-sm sm:text-base">Klik untuk pilih gambar atau seret screenshot ke sini</p>
+                        <p class="text-xs text-slate-500 mt-1">Mendukung JPG, PNG, WEBP • Bisa juga paste gambar langsung (Ctrl+V)</p>
+                        <input id="ocr-file-input" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                    </label>
+
+                    <!-- OCR Progress Bar -->
+                    <div id="ocr-progress-container" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                        <div class="flex justify-between text-xs font-semibold text-slate-700">
+                            <span id="ocr-status-text">Memproses gambar...</span>
+                            <span id="ocr-percent-text">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                            <div id="ocr-progress-bar" class="bg-[#EE4D2D] h-2.5 rounded-full transition-all duration-200" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Preview Uploaded Image & Raw Text Accordion -->
+                    <div id="ocr-result-preview" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="border border-slate-200 rounded-xl p-3 bg-slate-50">
+                            <p class="text-xs font-semibold text-slate-600 mb-2">Gambar yang Diunggah:</p>
+                            <img id="uploaded-img-thumb" src="" alt="Preview Screenshot" class="max-h-48 mx-auto rounded-lg border border-slate-200 object-contain">
+                        </div>
+                        <div class="border border-slate-200 rounded-xl p-3 bg-slate-50 flex flex-col">
+                            <div class="flex items-center justify-between mb-2">
+                                <p class="text-xs font-semibold text-slate-600">Teks Terbaca (OCR):</p>
+                                <button onclick="switchTab('manual')" class="text-xs font-semibold text-[#EE4D2D] hover:underline">Edit Hasil &rarr;</button>
+                            </div>
+                            <textarea id="ocr-raw-text" readonly class="w-full flex-1 text-xs font-mono-code bg-white border border-slate-200 rounded-lg p-2 text-slate-600 resize-none h-40 focus:outline-none"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Manual Edit & Store Settings -->
+                <div id="tab-panel-manual" class="hidden p-5 sm:p-6 space-y-6">
+                    
+                    <!-- Section A: Detail Transaksi -->
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-[#EE4D2D]"></span>
+                                Detail Transaksi
+                            </h2>
+                            <span class="text-xs text-slate-400">Otomatis update ke struk</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Judul Struk</label>
+                                <input type="text" id="in-judul" value="Struk Pembayaran Pulsa" oninput="updateReceipt()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#EE4D2D]/30 focus:border-[#EE4D2D] outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Produk / Nominal</label>
+                                <input type="text" id="in-produk" value="Telkomsel 100.000" oninput="updateReceipt()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#EE4D2D]/30 focus:border-[#EE4D2D] outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor Telepon / ID Pelanggan</label>
+                                <input type="text" id="in-nomor" value="082247892018" oninput="updateReceipt()" class="w-full px-3 py-2 text-sm font-mono-code border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#EE4D2D]/30 focus:border-[#EE4D2D] outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori Layanan</label>
+                                <input type="text" id="in-kategori" value="Pulsa" oninput="updateReceipt()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#EE4D2D]/30 focus:border-[#EE4D2D] outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Waktu Dibuat</label>
+                                <input type="text" id="in-waktu" value="01/12/2026 14:13:12" oninput="updateReceipt()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#EE4D2D]/30 focus:border-[#EE4D2D] outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Username Staf</label>
+                                <input type="text" id="in-staf" value="Admin" oninput="updateReceipt()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#EE4D2D]/30 focus:border-[#EE4D2D] outline-none">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">No. Pesanan</label>
+                                <input type="text" id="in-pesanan" value="APC1796109192291004768" oninput="updateReceipt()" class="w-full px-3 py-2 text-sm font-mono-code border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#EE4D2D]/30 focus:border-[#EE4D2D] outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">No. Ref</label>
+                                <input type="text" id="in-ref" value="1796109201941100291" oninput="updateReceipt()" class="w-full px-3 py-2 text-sm font-mono-code border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#EE4D2D]/30 focus:border-[#EE4D2D] outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Total Bayar (Harga Jual)</label>
+                                <input type="text" id="in-total" value="Rp 101.500" oninput="updateReceipt()" class="w-full px-3 py-2 text-sm font-bold text-[#EE4D2D] border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#EE4D2D]/30 focus:border-[#EE4D2D] outline-none">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor Serial (SN / Token)</label>
+                                <input type="text" id="in-sn" value="04352200000095692562" oninput="updateReceipt()" class="w-full px-3 py-2 text-sm font-mono-code border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#EE4D2D]/30 focus:border-[#EE4D2D] outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-200">
+
+                    <!-- Section B: Identitas Konter & Tampilan -->
+                    <div>
+                        <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2 mb-3">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            Identitas Konter & Tampilan Struk
+                        </h2>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Konter / Toko</label>
+                                <input type="text" id="in-toko" value="BERKAH CELL" placeholder="Contoh: MAJU JAYA CELL" oninput="updateReceipt()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#EE4D2D]/30 focus:border-[#EE4D2D] outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Kontak WA / Alamat Singkat</label>
+                                <input type="text" id="in-kontak" value="WA: 0812-3456-7890" placeholder="Opsional" oninput="updateReceipt()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#EE4D2D]/30 focus:border-[#EE4D2D] outline-none">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Catatan Bawah (Footer)</label>
+                                <input type="text" id="in-footer" value="Simpan struk ini sebagai bukti pembayaran yang sah" oninput="updateReceipt()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#EE4D2D]/30 focus:border-[#EE4D2D] outline-none">
+                            </div>
+
+                            <!-- Custom Logo Upload -->
+                            <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-700">Logo Tambahan Konter (Opsional)</p>
+                                    <p class="text-[11px] text-slate-500">Ditampilkan di pojok kanan atas sejajar logo Mitra Shopee</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <label for="custom-logo-input" class="cursor-pointer text-xs font-semibold px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 transition">
+                                        Pilih Logo
+                                    </label>
+                                    <button id="remove-logo-btn" onclick="removeCustomLogo()" class="hidden text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 transition">
+                                        Hapus
+                                    </button>
+                                    <input id="custom-logo-input" type="file" accept="image/*" class="hidden" onchange="handleCustomLogo(event)">
+                                </div>
+                            </div>
+
+                            <!-- Toggles -->
+                            <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-4 pt-1">
+                                <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                                    <input type="checkbox" id="toggle-staf" checked onchange="updateReceipt()" class="w-4 h-4 rounded text-[#EE4D2D] focus:ring-[#EE4D2D]">
+                                    <span class="text-xs font-medium text-slate-700">Tampilkan Username Staf</span>
+                                </label>
+
+                                <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+                                    <button type="button" id="theme-orange-btn" onclick="setTheme('orange')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#EE4D2D] text-white shadow-sm transition">
+                                        Tema Oranye Shopee
+                                    </button>
+                                    <button type="button" id="theme-thermal-btn" onclick="setTheme('thermal')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                                        Hitam Putih (Thermal)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Live Preview & Export Actions (5 cols on lg) -->
+            <div class="lg:col-span-5 flex flex-col items-center space-y-4">
+                
+                <!-- Action Buttons Bar -->
+                <div class="w-full max-w-[400px] grid grid-cols-3 gap-2 no-print">
+                    <button onclick="downloadReceipt()" class="col-span-1 bg-[#EE4D2D] hover:bg-[#d93f20] text-white font-semibold text-xs py-2.5 px-3 rounded-xl shadow-sm transition flex flex-col items-center justify-center gap-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        <span>Download PNG</span>
+                    </button>
+                    <button onclick="copyReceiptImage()" class="col-span-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs py-2.5 px-3 rounded-xl shadow-sm transition flex flex-col items-center justify-center gap-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        <span>Salin ke WA</span>
+                    </button>
+                    <button onclick="window.print()" class="col-span-1 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs py-2.5 px-3 rounded-xl shadow-sm transition flex flex-col items-center justify-center gap-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                        <span>Cetak / Print</span>
+                    </button>
+                </div>
+
+                <!-- RECEIPT PREVIEW WRAPPER -->
+                <div id="struk-wrapper" class="w-full max-w-[400px]">
+                    <div id="struk-card" class="bg-white rounded-2xl shadow-lg border border-slate-200/80 overflow-hidden transition-all duration-200">
+                        
+                        <!-- Receipt Top Header -->
+                        <div id="struk-header" class="bg-[#EE4D2D] text-white px-5 pt-5 pb-7 relative">
+                            <div class="flex items-center justify-between gap-2">
+                                <!-- Mitra Shopee Vector Logo & Wordmark -->
+                                <div class="flex items-center gap-2.5">
+                                    <div id="shopee-icon-box" class="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shrink-0">
+                                        <!-- Official Style Shopee Store Bag SVG -->
+                                        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M3 8.5L4.8 4h14.4L21 8.5" />
+                                            <path d="M3 8.5h18v10.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8.5z" />
+                                            <path d="M9.5 14.5c0 1.1 1.1 2 2.5 2s2.5-.9 2.5-2c0-1.2-1.1-1.6-2.5-1.9-1.4-.3-2.5-.7-2.5-1.9 0-1.1 1.1-2 2.5-2s2.5.9 2.5 2" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="font-extrabold text-lg tracking-tight leading-none">Mitra Shopee</div>
+                                        <div id="struk-sub-brand" class="text-[10px] font-medium text-white/85 tracking-wider uppercase mt-0.5"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Store Name / Custom Logo Badge -->
+                                <div class="text-right flex items-center gap-2">
+                                    <img id="struk-custom-logo" src="" alt="Logo Toko" class="hidden w-8 h-8 rounded-lg object-cover bg-white p-0.5">
+                                    <div id="struk-store-badge" class="bg-black/15 border border-white/20 px-2.5 py-1 rounded-lg">
+                                        <p id="out-toko" class="text-[11px] font-bold tracking-wide uppercase leading-tight">BERKAH CELL</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Status Pill overlapping header -->
+                        <div class="flex justify-center -mt-3.5 relative z-10 px-4">
+                            <div id="struk-status-badge" class="bg-emerald-600 text-white px-4 py-1 rounded-full shadow-sm border-2 border-white flex items-center gap-1.5 text-xs font-bold tracking-wide">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                <span>TRANSAKSI BERHASIL</span>
+                            </div>
+                        </div>
+
+                        <!-- Receipt Title & Product -->
+                        <div class="text-center px-5 pt-3 pb-4 border-b border-dashed border-slate-200">
+                            <h2 id="out-judul" class="font-extrabold text-base text-slate-900 leading-snug">Struk Pembayaran Pulsa</h2>
+                            <p id="out-produk" class="text-sm font-semibold text-[#EE4D2D] mt-0.5">Telkomsel 100.000</p>
+                        </div>
+
+                        <!-- Transaction Key-Value Details -->
+                        <div class="px-5 py-4 space-y-2.5 text-xs">
+                            <div class="flex justify-between items-start gap-4">
+                                <span class="text-slate-500 shrink-0">Waktu Dibuat</span>
+                                <span id="out-waktu" class="font-semibold text-slate-800 text-right">01/12/2026 14:13:12</span>
+                            </div>
+
+                            <div id="row-staf" class="flex justify-between items-start gap-4">
+                                <span class="text-slate-500 shrink-0">Username Staf</span>
+                                <span id="out-staf" class="font-semibold text-slate-800 text-right">Admin</span>
+                            </div>
+
+                            <div class="border-t border-dashed border-slate-200 my-2"></div>
+
+                            <div class="flex justify-between items-start gap-3">
+                                <span class="text-slate-500 shrink-0">No. Pesanan</span>
+                                <span id="out-pesanan" class="font-mono-code font-semibold text-slate-800 text-right break-all">APC1796109192291004768</span>
+                            </div>
+
+                            <div class="flex justify-between items-start gap-3">
+                                <span class="text-slate-500 shrink-0">Nomor Telepon</span>
+                                <span id="out-nomor" class="font-mono-code font-bold text-slate-900 text-right text-[13px]">082247892018</span>
+                            </div>
+
+                            <div class="flex justify-between items-start gap-3">
+                                <span class="text-slate-500 shrink-0">Kategori</span>
+                                <span id="out-kategori" class="font-semibold text-slate-800 text-right">Pulsa</span>
+                            </div>
+
+                            <div class="flex justify-between items-start gap-3">
+                                <span class="text-slate-500 shrink-0">No. Ref</span>
+                                <span id="out-ref" class="font-mono-code font-medium text-slate-700 text-right break-all">1796109201941100291</span>
+                            </div>
+
+                            <!-- Highlighted Serial Number Box -->
+                            <div id="sn-box" class="bg-slate-50 border border-slate-200/90 rounded-xl p-2.5 mt-2">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Nomor Serial (SN)</span>
+                                </div>
+                                <p id="out-sn" class="font-mono-code font-bold text-[13px] text-slate-900 tracking-wide break-all select-all">04352200000095692562</p>
+                            </div>
+                        </div>
+
+                        <!-- Total Bayar Section -->
+                        <div class="px-5 pb-4">
+                            <div id="total-box" class="bg-orange-50/90 border border-orange-200/80 rounded-xl px-4 py-3 flex items-center justify-between">
+                                <span class="font-bold text-sm text-slate-800">Total Bayar</span>
+                                <span id="out-total" class="font-extrabold text-lg text-[#EE4D2D]">Rp 101.500</span>
+                            </div>
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="bg-slate-50 border-t border-dashed border-slate-200 px-5 py-3.5 text-center space-y-1">
+                            <p id="out-footer" class="text-[11px] font-medium text-slate-600 leading-relaxed">Simpan struk ini sebagai bukti pembayaran yang sah</p>
+                            <p id="out-kontak" class="text-[11px] font-semibold text-slate-500">WA: 0812-3456-7890</p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <p class="text-[11px] text-slate-400 text-center max-w-[380px] no-print">
+                    Tip: Klik <b>Salin ke WA</b> lalu buka WhatsApp Web dan tekan <b>Ctrl + V</b> untuk langsung mengirim gambar struk tanpa perlu simpan file.
+                </p>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let currentTheme = 'orange';
+
+        // Switch between OCR Tab and Manual Edit Tab
+        function switchTab(tab) {
+            const btnOcr = document.getElementById('tab-btn-ocr');
+            const btnManual = document.getElementById('tab-btn-manual');
+            const panelOcr = document.getElementById('tab-panel-ocr');
+            const panelManual = document.getElementById('tab-panel-manual');
+
+            if (tab === 'ocr') {
+                btnOcr.className = "py-3.5 px-4 text-sm font-semibold border-b-2 border-[#EE4D2D] text-[#EE4D2D] bg-white flex items-center justify-center gap-2 transition";
+                btnManual.className = "py-3.5 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 flex items-center justify-center gap-2 transition";
+                panelOcr.classList.remove('hidden');
+                panelManual.classList.add('hidden');
+            } else {
+                btnManual.className = "py-3.5 px-4 text-sm font-semibold border-b-2 border-[#EE4D2D] text-[#EE4D2D] bg-white flex items-center justify-center gap-2 transition";
+                btnOcr.className = "py-3.5 px-4 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-700 flex items-center justify-center gap-2 transition";
+                panelManual.classList.remove('hidden');
+                panelOcr.classList.add('hidden');
+            }
+        }
+
+        // Update Live Receipt Preview from Inputs
+        function updateReceipt() {
+            const judul = document.getElementById('in-judul').value || 'Struk Pembayaran';
+            const produk = document.getElementById('in-produk').value || '-';
+            const waktu = document.getElementById('in-waktu').value || '-';
+            const staf = document.getElementById('in-staf').value || '-';
+            const pesanan = document.getElementById('in-pesanan').value || '-';
+            const nomor = document.getElementById('in-nomor').value || '-';
+            const kategori = document.getElementById('in-kategori').value || '-';
+            const ref = document.getElementById('in-ref').value || '-';
+            const sn = document.getElementById('in-sn').value || '-';
+            const total = document.getElementById('in-total').value || 'Rp 0';
+            const toko = document.getElementById('in-toko').value.trim();
+            const kontak = document.getElementById('in-kontak').value.trim();
+            const footer = document.getElementById('in-footer').value || '';
+            const showStaf = document.getElementById('toggle-staf').checked;
+
+            document.getElementById('out-judul').textContent = judul;
+            document.getElementById('out-produk').textContent = produk;
+            document.getElementById('out-waktu').textContent = waktu;
+            document.getElementById('out-staf').textContent = staf;
+            document.getElementById('out-pesanan').textContent = pesanan;
+            document.getElementById('out-nomor').textContent = nomor;
+            document.getElementById('out-kategori').textContent = kategori;
+            document.getElementById('out-ref').textContent = ref;
+            document.getElementById('out-sn').textContent = sn;
+            document.getElementById('out-total').textContent = total;
+            document.getElementById('out-footer').textContent = footer;
+
+            // Store name badge visibility
+            const storeBadge = document.getElementById('struk-store-badge');
+            if (toko) {
+                storeBadge.classList.remove('hidden');
+                document.getElementById('out-toko').textContent = toko;
+            } else {
+                storeBadge.classList.add('hidden');
+            }
+
+            // Contact visibility
+            const outKontak = document.getElementById('out-kontak');
+            if (kontak) {
+                outKontak.classList.remove('hidden');
+                outKontak.textContent = kontak;
+            } else {
+                outKontak.classList.add('hidden');
+            }
+
+            // Staff row toggle
+            const rowStaf = document.getElementById('row-staf');
+            if (showStaf) {
+                rowStaf.classList.remove('hidden');
+            } else {
+                rowStaf.classList.add('hidden');
+            }
+        }
+
+        // Theme Switcher: Shopee Orange vs Monochrome Thermal
+        function setTheme(theme) {
+            currentTheme = theme;
+            const orangeBtn = document.getElementById('theme-orange-btn');
+            const thermalBtn = document.getElementById('theme-thermal-btn');
+
+            const header = document.getElementById('struk-header');
+            const statusBadge = document.getElementById('struk-status-badge');
+            const outProduk = document.getElementById('out-produk');
+            const totalBox = document.getElementById('total-box');
+            const outTotal = document.getElementById('out-total');
+            const snBox = document.getElementById('sn-box');
+
+            if (theme === 'orange') {
+                orangeBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#EE4D2D] text-white shadow-sm transition";
+                thermalBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+
+                header.className = "bg-[#EE4D2D] text-white px-5 pt-5 pb-7 relative";
+                statusBadge.className = "bg-emerald-600 text-white px-4 py-1 rounded-full shadow-sm border-2 border-white flex items-center gap-1.5 text-xs font-bold tracking-wide";
+                outProduk.className = "text-sm font-semibold text-[#EE4D2D] mt-0.5";
+                totalBox.className = "bg-orange-50/90 border border-orange-200/80 rounded-xl px-4 py-3 flex items-center justify-between";
+                outTotal.className = "font-extrabold text-lg text-[#EE4D2D]";
+                snBox.className = "bg-slate-50 border border-slate-200/90 rounded-xl p-2.5 mt-2";
+            } else {
+                thermalBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white shadow-sm transition";
+                orangeBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+
+                header.className = "bg-slate-900 text-white px-5 pt-5 pb-7 relative";
+                statusBadge.className = "bg-slate-900 text-white px-4 py-1 rounded-full border-2 border-white flex items-center gap-1.5 text-xs font-bold tracking-wide";
+                outProduk.className = "text-sm font-bold text-slate-900 mt-0.5";
+                totalBox.className = "bg-white border-2 border-slate-900 rounded-xl px-4 py-3 flex items-center justify-between";
+                outTotal.className = "font-extrabold text-lg text-slate-900";
+                snBox.className = "bg-white border border-slate-400 rounded-xl p-2.5 mt-2";
+            }
+        }
+
+        // Custom Counter Logo Upload
+        function handleCustomLogo(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('struk-custom-logo');
+                img.src = e.target.result;
+                img.classList.remove('hidden');
+                document.getElementById('remove-logo-btn').classList.remove('hidden');
+                showToast('Logo konter berhasil ditambahkan!', '🖼️');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeCustomLogo() {
+            const img = document.getElementById('struk-custom-logo');
+            img.src = '';
+            img.classList.add('hidden');
+            document.getElementById('remove-logo-btn').classList.add('hidden');
+            document.getElementById('custom-logo-input').value = '';
+        }
+
+        // Reset to Default Sample Data
+        function resetToSample() {
+            document.getElementById('in-judul').value = 'Struk Pembayaran Pulsa';
+            document.getElementById('in-produk').value = 'Telkomsel 100.000';
+            document.getElementById('in-waktu').value = '01/12/2026 14:13:12';
+            document.getElementById('in-staf').value = 'Admin';
+            document.getElementById('in-pesanan').value = 'APC1796109192291004768';
+            document.getElementById('in-nomor').value = '082247892018';
+            document.getElementById('in-kategori').value = 'Pulsa';
+            document.getElementById('in-ref').value = '1796109201941100291';
+            document.getElementById('in-sn').value = '04352200000095692562';
+            document.getElementById('in-total').value = 'Rp 101.500';
+            updateReceipt();
+            showToast('Data dikembalikan ke contoh awal', '🔄');
+        }
+
+        // Handle Image Upload & Run OCR
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            processOCRFile(file);
+        }
+
+        // Support Paste Image directly (Ctrl + V)
+        window.addEventListener('paste', (e) => {
+            if (e.clipboardData && e.clipboardData.items) {
+                for (let item of e.clipboardData.items) {
+                    if (item.type.indexOf('image') !== -1) {
+                        const file = item.getAsFile();
+                        switchTab('ocr');
+                        processOCRFile(file);
+                        break;
+                    }
+                }
+            }
+        });
+
+        // Drag and Drop support
+        const dropzone = document.getElementById('dropzone');
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('border-[#EE4D2D]', 'bg-orange-50/50');
+        });
+        dropzone.addEventListener('dragleave', () => {
+            dropzone.classList.remove('border-[#EE4D2D]', 'bg-orange-50/50');
+        });
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('border-[#EE4D2D]', 'bg-orange-50/50');
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                processOCRFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        // Process Image with Tesseract.js
+        async function processOCRFile(file) {
+            const progressContainer = document.getElementById('ocr-progress-container');
+            const progressBar = document.getElementById('ocr-progress-bar');
+            const statusText = document.getElementById('ocr-status-text');
+            const percentText = document.getElementById('ocr-percent-text');
+            const resultPreview = document.getElementById('ocr-result-preview');
+            const thumb = document.getElementById('uploaded-img-thumb');
+
+            // Show thumbnail
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                thumb.src = e.target.result;
+                resultPreview.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+
+            progressContainer.classList.remove('hidden');
+            progressBar.style.width = '5%';
+            statusText.textContent = 'Memuat mesin pembaca teks (OCR)...';
+            percentText.textContent = '5%';
+
+            try {
+                const worker = await Tesseract.createWorker('ind+eng', 1, {
+                    logger: m => {
+                        if (m.status === 'recognizing text') {
+                            const pct = Math.round(m.progress * 100);
+                            progressBar.style.width = pct + '%';
+                            percentText.textContent = pct + '%';
+                            statusText.textContent = 'Membaca detail struk...';
+                        }
+                    }
+                });
+
+                const { data: { text } } = await worker.recognize(file);
+                await worker.terminate();
+
+                progressBar.style.width = '100%';
+                percentText.textContent = '100%';
+                statusText.textContent = 'Selesai membaca struk!';
+
+                document.getElementById('ocr-raw-text').value = text;
+                parseMitraShopeeText(text);
+                updateReceipt();
+
+                showToast('Data struk berhasil diekstrak! Silakan cek hasilnya.', '✨');
+            } catch (err) {
+                console.error('OCR Error:', err);
+                statusText.textContent = 'Gagal membaca gambar. Silakan isi manual di Tab 2.';
+                showToast('Gagal membaca gambar otomatis, silakan edit manual.', '⚠️');
+            }
+        }
+
+        // Intelligent Parser for Mitra Shopee Receipts
+        function parseMitraShopeeText(rawText) {
+            // Normalize lines
+            const lines = rawText.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+            const fullText = lines.join('\n');
+
+            // 1. Judul Struk (e.g., "Struk Pembayaran Pulsa", "Struk Pembayaran Tagihan")
+            const judulMatch = fullText.match(/(Struk\s+Pembayaran[^\n]*)/i);
+            if (judulMatch) {
+                document.getElementById('in-judul').value = judulMatch[1].trim();
+                // Usually the line right after Judul is the product name (e.g., Telkomsel 100.000)
+                const idx = lines.findIndex(l => l.toLowerCase().includes('struk pembayaran'));
+                if (idx !== -1 && lines[idx + 1] && !lines[idx + 1].toLowerCase().includes('waktu')) {
+                    document.getElementById('in-produk').value = lines[idx + 1].trim();
+                }
+            }
+
+            // 2. Waktu Dibuat
+            const waktuMatch = fullText.match(/Waktu\s*Dibuat\s*[:\-]?\s*([0-9]{2}\/[0-9]{2}\/[0-9]{4}\s+[0-9]{2}:[0-9]{2}:[0-9]{2})/i)
+                            || fullText.match(/([0-9]{2}\/[0-9]{2}\/[0-9]{4}\s+[0-9]{2}:[0-9]{2}:[0-9]{2})/);
+            if (waktuMatch) {
+                document.getElementById('in-waktu').value = waktuMatch[1].trim();
+            }
+
+            // 3. Username Staf
+            const stafMatch = fullText.match(/Username\s*(?:Staf)?\s*[:\-]?\s*([A-Za-z0-9_.-]+)/i);
+            if (stafMatch && stafMatch[1].toLowerCase() !== 'staf') {
+                document.getElementById('in-staf').value = stafMatch[1].trim();
+            }
+
+            // 4. No. Pesanan (handles wrapped digits on next line)
+            const pesananMatch = fullText.match(/No\.?\s*Pesanan\s*[:\-]?\s*([A-Z0-9]+(?:\s*\n\s*[0-9]+)?)/i);
+            if (pesananMatch) {
+                document.getElementById('in-pesanan').value = pesananMatch[1].replace(/\s+/g, '');
+            }
+
+            // 5. Nomor Telepon / ID Pelanggan
+            const nomorMatch = fullText.match(/(?:Nomor\s*Telepon|ID\s*Pelanggan|No\.?\s*Tujuan)\s*[:\-]?\s*([0-9+]+)/i);
+            if (nomorMatch) {
+                document.getElementById('in-nomor').value = nomorMatch[1].trim();
+            }
+
+            // 6. Kategori
+            const kategoriMatch = fullText.match(/Kategori\s*[:\-]?\s*([A-Za-z0-9 &/-]+)/i);
+            if (kategoriMatch) {
+                document.getElementById('in-kategori').value = kategoriMatch[1].trim();
+            }
+
+            // 7. No. Ref
+            const refMatch = fullText.match(/No\.?\s*Ref(?:erensi)?\s*[:\-]?\s*([A-Z0-9]+(?:\s*\n\s*[0-9]+)?)/i);
+            if (refMatch) {
+                document.getElementById('in-ref').value = refMatch[1].replace(/\s+/g, '');
+            }
+
+            // 8. Nomor Serial (handles wrapped digits on next line)
+            const snMatch = fullText.match(/(?:Nomor\s*Serial|Token|SN)\s*[:\-]?\s*([A-Z0-9-]+(?:\s*\n\s*[0-9-]+)?)/i);
+            if (snMatch) {
+                document.getElementById('in-sn').value = snMatch[1].replace(/\s+/g, '');
+            }
+
+            // 9. Total Bayar
+            const totalMatch = fullText.match(/Total\s*(?:Bayar)?\s*[:\-]?\s*(Rp\.?\s*[0-9.,]+)/i);
+            if (totalMatch) {
+                let nominal = totalMatch[1].replace(/\s+/g, ' ').trim();
+                if (!nominal.startsWith('Rp ')) {
+                    nominal = nominal.replace(/^Rp\.?\s*/i, 'Rp ');
+                }
+                document.getElementById('in-total').value = nominal;
+            }
+        }
+
+        // Export Function 1: Download High-Res PNG
+        async function downloadReceipt() {
+            const card = document.getElementById('struk-card');
+            showToast('Menyiapkan gambar struk...', '⏳');
+            try {
+                const canvas = await html2canvas(card, {
+                    scale: 3,
+                    useCORS: true,
+                    backgroundColor: '#ffffff'
+                });
+                const link = document.createElement('a');
+                const nomor = document.getElementById('in-nomor').value || 'transaksi';
+                link.download = `Struk-MitraShopee-${nomor}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast('Struk berhasil diunduh (PNG)!', '✅');
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal mengunduh gambar.', '❌');
+            }
+        }
+
+        // Export Function 2: Copy Image directly to Clipboard for WhatsApp Web
+        async function copyReceiptImage() {
+            const card = document.getElementById('struk-card');
+            showToast('Menyalin gambar ke clipboard...', '⏳');
+            try {
+                const canvas = await html2canvas(card, {
+                    scale: 3,
+                    useCORS: true,
+                    backgroundColor: '#ffffff'
+                });
+                canvas.toBlob(async (blob) => {
+                    try {
+                        await navigator.clipboard.write([
+                            new ClipboardItem({ 'image/png': blob })
+                        ]);
+                        showToast('Gambar tersalin! Tinggal Ctrl+V di WhatsApp Web.', '📋');
+                    } catch (clipErr) {
+                        console.error('Clipboard API error:', clipErr);
+                        showToast('Browser memblokir salin gambar otomatis. Gunakan Download PNG.', '⚠️');
+                    }
+                }, 'image/png');
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal memproses gambar.', '❌');
+            }
+        }
+
+        // Toast Helper
+        let toastTimeout;
+        function showToast(message, icon = '✅') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            document.getElementById('toast-icon').textContent = icon;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        // Initialize default receipt view
+        window.onload = function() {
+            updateReceipt();
+        };
+    </script>
+</body>
+</html>
